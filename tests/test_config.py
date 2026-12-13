@@ -60,6 +60,7 @@ class TestAntigravityConfig(unittest.TestCase):
         self.assertIn("install_sha256", antigravity)
         self.assertIn("version_manifest_url_template", antigravity)
         self.assertTrue(antigravity["self_updates"])
+        self.assertEqual(antigravity["self_update_args"], ["update"])
         self.assertTrue(antigravity["default_install"])
 
     def test_gemini_remains_available_but_is_not_default(self):

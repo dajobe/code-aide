@@ -104,6 +104,10 @@
       ],
       "docs_url": "https://antigravity.google/docs/cli-overview",
       "self_updates": true,
+      "self_update_args": [
+        "update"
+      ],
+      "self_update_args_note": "agy was observed to stay several releases behind when only launched non-interactively (such as 'agy acp' from an editor), so its background self-updater cannot be relied on; 'agy update' checks, verifies and installs a newer release non-interactively",
       "default_install": true
     },
     "amp": {

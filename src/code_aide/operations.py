@@ -33,6 +33,11 @@ from code_aide.console import (
     warning,
 )
 from code_aide.prereqs import is_tool_installed
+from code_aide.self_update import (
+    describe_self_update,
+    get_self_update_args,
+    run_self_update,
+)
 from code_aide.status import get_tool_status
 
 
@@ -197,7 +202,8 @@ def upgrade_tool(tool_name: str) -> UpgradeResult:
     if is_deprecated_install(tool_name):
         return _migrate_install_method(tool_name)
 
-    if tool_config.get("self_updates"):
+    self_update_args = get_self_update_args(tool_config)
+    if tool_config.get("self_updates") and self_update_args is None:
         info(
             f"{tool_config['name']} updates itself in the background when it runs; "
             f"launch '{tool_config['command']}' to allow it to update."
@@ -209,9 +215,13 @@ def upgrade_tool(tool_name: str) -> UpgradeResult:
     detail = install_info["detail"]
     before = _get_upgrade_snapshot(tool_name, tool_config)
 
-    info(f"Upgrading {tool_config['name']} (installed via {method})...")
-
-    handler = UPGRADE_HANDLERS.get(method) if method is not None else None
+    if self_update_args is None:
+        info(f"Upgrading {tool_config['name']} (installed via {method})...")
+        handler = UPGRADE_HANDLERS.get(method) if method is not None else None
+    else:
+        command_line = describe_self_update(tool_config)
+        info(f"Upgrading {tool_config['name']} with '{command_line}'...")
+        handler = run_self_update
     if handler is None:
         error(
             f"Don't know how to upgrade {tool_config['name']} "

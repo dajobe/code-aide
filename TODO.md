@@ -31,9 +31,10 @@ All items below are deferred; none are scheduled.
   so its final `agy install` call passes `--skip-path --skip-aliases`
   (`install_script_replacements` in `tools.json`), and restore the six shell
   profiles the installer is known to edit once the script exits
-  (`install_preserve_files`). `code-aide upgrade` runs the same guarded script,
-  which exits early when `~/.local/bin/agy` exists. The self-updater inside
-  `agy` is outside code-aide's control.
+  (`install_preserve_files`). `code-aide upgrade` now runs `agy update`
+  (`self_update_args`) rather than the install script, so those protections do
+  not apply to it. One observed `agy update` on macOS (1.5.26 to 1.5.30) left
+  every shell profile unchanged; confirm the same on Linux.
 
 ## Maintainability and Tests
 

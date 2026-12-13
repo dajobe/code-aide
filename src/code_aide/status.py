@@ -23,6 +23,7 @@ from code_aide.install_types import (
 )
 from code_aide.app_bundle import bundle_version, is_app_bundle_tool, tool_location
 from code_aide.prereqs import is_tool_installed
+from code_aide.self_update import get_self_update_args
 from code_aide.status_print import (
     print_brew_version_status,  # noqa: F401  (re-exported)
     print_pkg_version_status,  # noqa: F401  (re-exported)
@@ -187,7 +188,12 @@ class ToolUpgradeEvaluator:
         package_info: Optional[PackageInfo],
     ) -> ToolUpgradeAssessment:
         version_state = self._catalog_version_state(status.get("version"))
-        if self.tool_config.get("self_updates"):
+        # A self-updating tool with its own update command is upgraded like
+        # any other tool; without one, code-aide can only wait for it.
+        if (
+            self.tool_config.get("self_updates")
+            and get_self_update_args(self.tool_config) is None
+        ):
             decision = (
                 UpgradeDecision.CURRENT
                 if version_state == VersionDisplayState.UP_TO_DATE

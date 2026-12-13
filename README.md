@@ -173,7 +173,8 @@ consulted when the relevant install method or platform applies.
 | `bundle_id`                      | app      | Bundle identifier, used to ask the running app to quit                                                               |
 | `running_process_name`           | app      | Process name checked before switching or removing a version                                                          |
 | `checksum_manifest_url_template` | app      | electron-builder `latest-mac.yml` URL template holding each zip's SHA-512                                            |
-| `self_updates`                   | No       | Tool updates itself when run; excludes it from managed upgrade actions                                               |
+| `self_updates`                   | No       | Tool updates itself when run; excludes it from managed upgrade actions unless `self_update_args` is set              |
+| `self_update_args`               | No       | Arguments of the tool's own update command (e.g. `["update"]`); `upgrade` runs it instead of the installer           |
 
 ## Features
 
